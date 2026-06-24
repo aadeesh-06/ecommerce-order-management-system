@@ -1,0 +1,15 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<h1>Sales Report</h1>
+<p class="muted">This report uses SQL JOIN + GROUP BY + SUM.</p>
+<h3>SQL used</h3>
+<div class="sql-box">{{ sql }}</div>
+<table>
+    <tr><th>Product</th><th>Category</th><th>Total Sold</th><th>Total Revenue</th></tr>
+    {% for row in report_rows %}
+    <tr><td>{{ row.name }}</td><td>{{ row.category }}</td><td>{{ row.total_sold }}</td><td>₹{{ row.total_revenue }}</td></tr>
+    {% empty %}
+    <tr><td colspan="4">No sales data. Checkout an order first.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

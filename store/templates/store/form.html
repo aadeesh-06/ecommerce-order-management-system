@@ -1,0 +1,10 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<h1>{{ title }}</h1>
+<form method="post" onsubmit="return validateRequiredForm()">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+    <a class="btn btn-secondary" href="javascript:history.back()">Cancel</a>
+</form>
+{% endblock %}

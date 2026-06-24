@@ -1,0 +1,11 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<h1>Dashboard</h1>
+<p class="muted">Simple admin dashboard for e-commerce order data.</p>
+<div class="cards">
+    <div class="card"><h2>{{ customer_count }}</h2><p>Total Customers</p></div>
+    <div class="card"><h2>{{ product_count }}</h2><p>Total Products</p></div>
+    <div class="card"><h2>{{ cart_count }}</h2><p>Cart Items</p></div>
+    <div class="card"><h2>{{ order_count }}</h2><p>Total Orders</p></div>
+</div>
+{% endblock %}
